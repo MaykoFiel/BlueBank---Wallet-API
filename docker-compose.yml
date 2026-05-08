@@ -1,0 +1,34 @@
+version: '3.8' # Versão do Docker Compose
+
+services:
+  # Serviço do Banco de Dados
+  db:
+    image: mysql:8.0
+    container_name: bluebank-mysql
+    restart: always
+    environment:
+      MYSQL_DATABASE: bluebank_db
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3306:3306" # Porta padrão do MySQL
+    networks:
+      - bluebank-net
+
+  # Serviço da sua API Java
+  app:
+    build: . # Busca o arquivo 'Dockerfile' na raiz para criar a imagem
+    container_name: bluebank-api
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db # Garante que o banco suba antes da API
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:mysql://db:3306/bluebank_db?createDatabaseIfNotExist=true
+      - SPRING_DATASOURCE_USERNAME=root
+      - SPRING_DATASOURCE_PASSWORD=root
+    networks:
+      - bluebank-net
+
+networks:
+  bluebank-net:
+    driver: bridge
