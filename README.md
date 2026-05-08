@@ -61,4 +61,5 @@ Configuração de filtros customizados no Spring Security.
 Manipulação de Exceções Globais para retornos HTTP amigáveis.
 
 Desenvolvido por Mayko Fiel dos Anjos Santos
+
 Estudante de Engenharia de Software focado em Backend Java.
